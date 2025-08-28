@@ -22,23 +22,24 @@ interface Props {
 function NotifList({ notifs, handleCloseNotif, handleReadNotif }: Props) {
   const navigate = useNavigate();
 
-  const getTimePassed = (duration: Duration) => {
-    // Get days, hours, minutes, and seconds from the duration
+const getTimePassed = (duration: Duration) => {
+    const yearsPassed = duration.years();
     const daysPassed = duration.days();
     const hoursPassed = duration.hours();
     const minutesPassed = duration.minutes();
 
-    // Check the duration and return appropriate string
-    if (daysPassed > 0) {
-      return daysPassed === 1 ? "1 day ago" : `${daysPassed} days ago`;
+    if (yearsPassed > 0) {
+        return yearsPassed === 1 ? "1 year ago" : `${yearsPassed} years ago`;
+    } else if (daysPassed > 0) {
+        return daysPassed === 1 ? "1 day ago" : `${daysPassed} days ago`;
     } else if (hoursPassed > 0) {
-      return hoursPassed === 1 ? "1 hour ago" : `${hoursPassed} hours ago`;
+        return hoursPassed === 1 ? "1 hour ago" : `${hoursPassed} hours ago`;
     } else {
-      return minutesPassed === 1
-        ? "1 minute ago"
-        : `${minutesPassed} minutes ago`;
+        return minutesPassed === 1
+            ? "1 minute ago"
+            : `${minutesPassed} minutes ago`;
     }
-  };
+};
 
   const handleOnClick = (path: string | undefined) => {
     if (path) {
